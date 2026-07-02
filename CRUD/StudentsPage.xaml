@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CRUD.StudentsPage"
+             Title="Students"
+             BackgroundColor="#F7F6F3">
+
+	<ScrollView>
+		<VerticalStackLayout Padding="20" Spacing="10">
+
+			<Label Text="Students"
+                   FontSize="24"
+                   FontAttributes="Bold"/>
+
+			<SearchBar x:Name="searchBar"
+                       Placeholder="Search by Name"
+                       TextChanged="SearchBar_TextChanged"/>
+
+			<Entry x:Name="nameEntry"
+					   Placeholder="Enter Name"
+					   BackgroundColor="White"/>
+
+			<Picker x:Name="subjectPicker"
+					Title="Select Subject"
+					BackgroundColor="White"/>
+
+			<Picker x:Name="classPicker"
+					Title="Select Class"/>
+
+			<Button x:Name="addUpdateBtn"
+                    Text="Add Student"
+                    Clicked="AddStudent_Clicked"
+                    BackgroundColor="Black"
+                    TextColor="White"
+                    CornerRadius="10"/>
+
+			<Button x:Name="cancelBtn"
+                    Text="Cancel"
+                    IsVisible="False"
+                    Clicked="Cancel_Clicked"
+                    BackgroundColor="#F0EFE9"
+                    TextColor="Black"
+                    CornerRadius="10"/>
+
+			<CollectionView x:Name="studentsList">
+				<CollectionView.ItemTemplate>
+					<DataTemplate>
+						<Frame Margin="0,3" CornerRadius="10"
+                               BackgroundColor="White"
+                               HasShadow="False"
+                               BorderColor="#EEEDE8"
+                               Padding="14">
+							<VerticalStackLayout Spacing="4">
+								<Label Text="{Binding Name}"
+                                       FontAttributes="Bold"
+                                       FontSize="15"/>
+								<Label Text="{Binding Subject}"
+                                       TextColor="Gray"
+                                       FontSize="13"/>
+								<Label Text="{Binding ClassName}"
+                                       TextColor="#1A6FA8"
+                                       FontSize="13"/>
+								<HorizontalStackLayout Spacing="8"
+                                                       Margin="0,6,0,0">
+									<Button Text="Update"
+                                            BackgroundColor="#E8F0FD"
+                                            TextColor="#1A4FA8"
+                                            CornerRadius="8"
+                                            Clicked="UpdateStudent_Clicked"
+                                            CommandParameter="{Binding .}"/>
+									<Button Text="Delete"
+                                            BackgroundColor="#FFE8E8"
+                                            TextColor="#C0392B"
+                                            CornerRadius="8"
+                                            Clicked="DeleteStudent_Clicked"
+                                            CommandParameter="{Binding .}"/>
+								</HorizontalStackLayout>
+							</VerticalStackLayout>
+						</Frame>
+					</DataTemplate>
+				</CollectionView.ItemTemplate>
+			</CollectionView>
+
+		</VerticalStackLayout>
+	</ScrollView>
+
+</ContentPage>

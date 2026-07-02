@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="CRUD.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:CRUD"
+    Title="CRUD"
+    FlyoutBehavior="Flyout">
+
+	<Shell.FlyoutHeader>
+		<Grid BackgroundColor="Black" Padding="20" HeightRequest="80">
+			<Label Text="Menu"
+                   TextColor="White"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   VerticalOptions="Center"/>
+		</Grid>
+	</Shell.FlyoutHeader>
+
+	<FlyoutItem Title="Classes">
+		<ShellContent
+			Title="Classes"
+			ContentTemplate="{DataTemplate local:ClassesPage}"
+			Route="ClassesPage"/>
+	</FlyoutItem>
+
+	<FlyoutItem Title="Subjects">
+		<ShellContent
+			Title="Subjects"
+			ContentTemplate="{DataTemplate local:SubjectsPage}"
+			Route="SubjectsPage"/>
+	</FlyoutItem>
+
+	<FlyoutItem Title="Students">
+		<ShellContent
+			Title="Students"
+			ContentTemplate="{DataTemplate local:StudentsPage}"
+			Route="StudentsPage"/>
+	</FlyoutItem>
+
+</Shell>

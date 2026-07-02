@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CRUD.SubjectsPage"
+             Title="Subjects"
+             BackgroundColor="#F7F6F3">
+
+<ScrollView>
+<VerticalStackLayout Padding="20" Spacing="10">
+
+<Label Text="Subjects"
+                   FontSize="24"
+                   FontAttributes="Bold"/>
+
+<Entry x:Name="subjectNameEntry"
+                   Placeholder="Enter Subject Name"
+                   BackgroundColor="White"/>
+
+<Button Text="Add Subject"
+                    Clicked="AddSubject_Clicked"
+                    BackgroundColor="Black"
+                    TextColor="White"
+                    CornerRadius="10"/>
+
+<CollectionView x:Name="subjectsList">
+<CollectionView.ItemTemplate>
+<DataTemplate>
+<Frame Margin="0,3" CornerRadius="10"
+                               BackgroundColor="White"
+                               HasShadow="False"
+                               BorderColor="#EEEDE8"
+                               Padding="14">
+<HorizontalStackLayout>
+<Label Text="{Binding SubjectName}"
+                                       FontAttributes="Bold"
+                                       FontSize="15"
+                                       VerticalOptions="Center"
+                                       WidthRequest="220"/>
+<Button Text="Delete"
+                                        BackgroundColor="#FFE8E8"
+                                        TextColor="#C0392B"
+                                        CornerRadius="8"
+                                        Clicked="DeleteSubject_Clicked"
+                                        CommandParameter="{Binding .}"/>
+</HorizontalStackLayout>
+</Frame>
+</DataTemplate>
+</CollectionView.ItemTemplate>
+</CollectionView>
+
+</VerticalStackLayout>
+</ScrollView>
+
+</ContentPage>

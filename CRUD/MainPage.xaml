@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CRUD.MainPage">
+
+	<ScrollView>
+		<VerticalStackLayout Padding="20" Spacing="10">
+
+			<Label Text="Add Class" FontSize="18" FontAttributes="Bold"/>
+			<Entry x:Name="classNameEntry" Placeholder="Enter Class Name (e.g. 10A)" />
+			<Button Text="Add Class" Clicked="AddClass_Clicked" BackgroundColor="Black" TextColor="White"/>
+
+			<CollectionView x:Name="classesList">
+				<CollectionView.ItemTemplate>
+					<DataTemplate>
+						<Frame Margin="3">
+							<HorizontalStackLayout>
+								<Label Text="{Binding ClassName}"
+                                       VerticalOptions="Center"
+                                       WidthRequest="200"/>
+								<Button Text="Delete Class"
+                                        BackgroundColor="HotPink"
+                                        TextColor="Black"
+                                        Clicked="DeleteClass_Clicked"
+                                        CommandParameter="{Binding .}"/>
+							</HorizontalStackLayout>
+						</Frame>
+					</DataTemplate>
+				</CollectionView.ItemTemplate>
+			</CollectionView>
+
+			<Label Text="Add Student" FontSize="18" FontAttributes="Bold"/>
+			<SearchBar x:Name="searchBar"
+                       Placeholder="Search by Name"
+                       TextChanged="SearchBar_TextChanged"/>
+
+			<Entry x:Name="nameEntry" Placeholder="Enter Name" />
+			<Picker x:Name="subjectPicker" Title="Select Subject" />
+
+			<Picker x:Name="classPicker" Title="Select Class" />
+
+			<Button x:Name="addUpdateBtn"
+                    Text="Add Student"
+                    Clicked="AddStudent_Clicked" />
+
+			<CollectionView x:Name="studentsList">
+				<CollectionView.ItemTemplate>
+					<DataTemplate>
+						<Frame Margin="5">
+							<VerticalStackLayout>
+								<Label Text="{Binding Id}" />
+								<Label Text="{Binding Name}" />
+								<Label Text="{Binding SubjectName}" />
+								<Label Text="{Binding ClassName}" />
+								<Button Text="Update"
+										BackgroundColor="Blue"
+										TextColor="White"
+										Clicked="UpdateStudent_Clicked"
+										CommandParameter="{Binding .}"/>
+								<Button Text="Delete"
+										BackgroundColor="Green"
+										TextColor="White"
+										Clicked="DeleteStudent_Clicked"
+										CommandParameter="{Binding .}"/>
+							</VerticalStackLayout>
+						</Frame>
+					</DataTemplate>
+				</CollectionView.ItemTemplate>
+			</CollectionView>
+
+		</VerticalStackLayout>
+	</ScrollView>
+
+</ContentPage>
